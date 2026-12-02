@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>尝鲜雷达 · AI & 工具精选</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-hover: #f9fafb;
+      --border: #eaedf2;
+      --border-strong: #d8dee8;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #8a94a6;
+      --accent: #2563eb;
+      --hot-bg: #fff4ed;
+      --hot-text: #c2410c;
+      --warm-bg: #fefce8;
+      --warm-text: #a16207;
+      --model-bg: #eef2ff;
+      --model-text: #4338ca;
+      --why-bg: #f8fafc;
+      --why-border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.03);
+      --shadow-drawer: 0 18px 48px rgba(16, 24, 40, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 16px 64px;
+    }
+
+    .page { max-width: 860px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-sub { margin-top: 4px; font-size: 13.5px; color: var(--text-muted); }
+
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .issue-select {
+      appearance: none;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 7px 34px 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .issue-select:hover, .issue-select:focus { border-color: #9ca3af; }
+
+    .source-pill {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eceff4;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { background: var(--surface); color: var(--text-primary); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
+    .tab-count { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .tab-btn.active .tab-count { color: var(--text-secondary); }
+
+    .quick-filters { display: flex; align-items: center; gap: 8px; }
+
+    .toggle-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-chip:hover { border-color: #9ca3af; color: var(--text-primary); }
+    .toggle-chip.active { background: #111827; border-color: #111827; color: #ffffff; }
+
+    .sections { display: flex; flex-direction: column; gap: 18px; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .section-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .section-sub { font-size: 13px; color: var(--text-muted); }
+
+    .board-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .board-btn:hover { background: #111827; border-color: #111827; color: #ffffff; }
+
+    .item-list { display: flex; flex-direction: column; }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 22px 44px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 14px;
+      padding: 16px 22px;
+      border-top: 1px solid #f1f3f6;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .item-row:first-child { border-top: none; }
+    .item-row:hover { background: var(--surface-hover); }
+    .item-row.is-seen { opacity: 0.56; }
+    .item-row.is-seen:hover { opacity: 0.88; }
+
+    .item-rank {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a0a8b7;
+      padding-top: 10px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+      margin-top: 1px;
+      user-select: none;
+    }
+
+    .item-body { min-width: 0; }
+    .item-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .item-name { font-size: 15.5px; font-weight: 650; color: var(--text-primary); text-decoration: none; letter-spacing: -0.01em; }
+    .item-name:hover { color: var(--accent); }
+
+    .heat-pill { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+    .heat-hot { background: var(--hot-bg); color: var(--hot-text); }
+    .heat-warm { background: var(--warm-bg); color: var(--warm-text); }
+    .heat-accent { background: var(--model-bg); color: var(--model-text); }
+    .heat-neutral { background: #f3f4f6; color: #4b5563; }
+
+    .rank-chip {
+      border: none;
+      background: #eef1f6;
+      color: #475467;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-chip:hover { background: #dbe1eb; color: var(--text-primary); }
+
+    .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
+    .tag { font-size: 11.5px; color: var(--text-secondary); background: #f3f5f8; padding: 1px 8px; border-radius: 6px; }
+
+    .item-oneliner { margin-top: 8px; font-size: 14px; color: var(--text-primary); font-weight: 450; }
+
+    .item-why {
+      margin-top: 7px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--why-bg);
+      border: 1px solid var(--why-border);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .item-why strong { color: var(--text-primary); font-weight: 600; margin-right: 4px; }
+
+    .heat-meter {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .heat-meter-track {
+      flex: 1;
+      max-width: 140px;
+      height: 5px;
+      background: #edf0f4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .heat-meter-fill {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+
+    .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 2px; }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 7px 16px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .open-btn:hover { background: #111827; border-color: #111827; color: #ffffff; }
+
+    .mini-actions { display: inline-flex; align-items: center; gap: 6px; }
+
+    .icon-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover { background: #eef1f5; color: var(--text-primary); }
+    .icon-btn.is-active { color: #d97706; background: #fffbeb; border-color: #fde68a; }
+    .icon-btn.is-seen-btn.is-active { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+
+    .business-bar {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .business-bar strong { color: var(--text-primary); margin-right: 6px; }
+
+    .business-status {
+      font-size: 12px;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding: 0 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 40;
+    }
+
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .board-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(620px, 96vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0.24, 1);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .board-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 22px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .drawer-sub { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
+
+    .drawer-close {
+      border: none;
+      background: #eef1f5;
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-close:hover { background: #dbe1ea; color: var(--text-primary); }
+
+    .board-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 12px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .board-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .board-tab:hover { color: var(--text-primary); background: #eef1f5; }
+    .board-tab.active { background: #111827; color: #ffffff; }
+
+    .board-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 26px;
+    }
+
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .board-entry {
+      display: grid;
+      grid-template-columns: 24px 42px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 18px;
+      border-top: 1px solid #f1f3f6;
+      transition: background-color 0.15s ease;
+      position: relative;
+    }
+
+    .board-entry:first-child { border-top: none; }
+    .board-entry:hover { background: var(--surface-hover); }
+
+    .board-entry.is-featured { background: #fffcfb; }
+    .board-entry.is-featured:hover { background: #fff8f5; }
+
+    .board-entry.is-featured::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #f59e0b, #ef4444);
+    }
+
+    .board-rank { font-size: 14px; font-weight: 700; color: #9ca3af; text-align: center; font-variant-numeric: tabular-nums; }
+    .board-entry:nth-child(1) .board-rank { color: #b45309; }
+    .board-entry:nth-child(2) .board-rank { color: #64748b; }
+    .board-entry:nth-child(3) .board-rank { color: #92400e; }
+
+    .board-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .board-main { min-width: 0; }
+
+    .board-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .board-name { font-size: 14.5px; font-weight: 650; color: var(--text-primary); }
+
+    .featured-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--hot-text);
+      background: var(--hot-bg);
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .board-meta { margin-top: 2px; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .board-summary { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+
+    .board-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 112px; }
+
+    .board-stars { font-size: 13.5px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .board-delta { font-size: 11.5px; color: #b45309; font-variant-numeric: tabular-nums; }
+
+    .board-compare-track {
+      width: 100px;
+      height: 4px;
+      background: #edf0f4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .board-compare-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      border-radius: var(--radius-pill);
+    }
+
+    .board-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      transition: all 0.15s ease;
+      background: var(--surface);
+    }
+
+    .board-link:hover { background: #111827; border-color: #111827; color: #ffffff; }
+
+    .board-source {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .board-source a { color: var(--text-muted); }
+    .board-source a:hover { color: var(--accent); }
+
+    @media (max-width: 680px) {
+      body { padding: 18px 12px 48px; }
+      .section-head { padding: 16px 16px 10px; }
+      .item-row { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 15px 16px; }
+      .item-rank { display: none; }
+      .item-icon { width: 40px; height: 40px; font-size: 15px; }
+      .item-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; }
+      .board-drawer { width: 100vw; border-left: none; }
+      .board-entry { grid-template-columns: 20px 38px minmax(0, 1fr) auto; padding: 12px 14px; }
+      .board-icon { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1 class="brand-title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          尝鲜雷达
+        </h1>
+        <p class="brand-sub">只看值得上手的新模型、社区爆火工具与实战新范式</p>
+      </div>
+      <div class="header-meta">
+        <select id="issueSelect" class="issue-select" aria-label="选择期数"></select>
+        <span id="sourceBadge" class="source-pill">加载中…</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <div class="quick-filters">
+        <button id="toggleHideSeen" class="toggle-chip" type="button">隐藏已看</button>
+        <button id="toggleSavedOnly" class="toggle-chip" type="button">★ 只看收藏</button>
+      </div>
+    </div>
+
+    <main id="sections" class="sections"></main>
+
+    <div id="businessBar" class="business-bar"></div>
+
+    <footer class="footer">
+      <span id="filteredNote"></span>
+      <span id="updatedAt"></span>
+    </footer>
+  </div>
+
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="boardDrawer" class="board-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">完整榜单</div>
+        <div id="drawerSub" class="drawer-sub">横向对比近期社区热度</div>
+      </div>
+      <button id="drawerClose" class="drawer-close" type="button" aria-label="关闭榜单">✕</button>
+    </div>
+    <div id="boardTabs" class="board-tabs"></div>
+    <div id="boardBody" class="board-body"></div>
+  </aside>
+
+  <script id="fallback-data" type="application/json">
+{
+  "updatedAt": "2026-12-01 19:55",
+  "filteredNote": "已自动屏蔽：模型安全争论 · 政策/股价新闻 · 行业宏观报告 · 已有工具小版本补丁 · 跨分区重复项目",
+  "issues": [
+    {
+      "id": "2026-12-01",
+      "label": "2026-12-01 · 本期",
+      "businessWatch": {
+        "status": "quiet",
+        "items": [],
+        "note": "本期无重大业务或竞品变动（尚未配置具体监控源，后续可随时接入外部竞品与内部 KM）"
+      },
+      "leaderboards": [
+        {
+          "id": "github-trending-agent",
+          "title": "GitHub 本周飙升榜",
+          "subtitle": "Agent / Coding / CLI 方向 · 按本周新增 Star 排序（含样式示例数据）",
+          "sourceUrl": "https://github.com/trending?since=weekly",
+          "metricLabel": "本周新增 Star",
+          "entries": [
+            {
+              "rank": 1,
+              "itemId": "obra-superpowers",
+              "name": "obra/superpowers",
+              "author": "obra",
+              "stars": 18400,
+              "starsText": "18.4k",
+              "delta": 4200,
+              "deltaText": "本周 +4.2k",
+              "lang": "Markdown / Skills",
+              "summary": "给 Coding Agent 用的结构化 Skills 框架与完整软件开发方法论",
+              "featured": true,
+              "url": "https://github.com/obra/superpowers",
+              "iconBg": "#FFF3ED",
+              "iconColor": "#EA580C",
+              "iconText": "S"
+            },
+            {
+              "rank": 2,
+              "itemId": "hkuds-cli-anything",
+              "name": "HKUDS/CLI-Anything",
+              "author": "HKUDS",
+              "stars": 9600,
+              "starsText": "9.6k",
+              "delta": 3100,
+              "deltaText": "本周 +3.1k",
+              "lang": "Python",
+              "summary": "用统一 CLI 层把任意本地/桌面软件封装为 Agent-Native 工具",
+              "featured": true,
+              "url": "https://github.com/HKUDS/CLI-Anything",
+              "iconBg": "#ECFDF5",
+              "iconColor": "#059669",
+              "iconText": "C"
+            },
+            {
+              "rank": 3,
+              "name": "browser-use/browser-use",
+              "author": "browser-use · 榜单示例",
+              "stars": 54200,
+              "starsText": "54.2k",
+              "delta": 2400,
+              "deltaText": "本周 +2.4k",
+              "lang": "Python",
+              "summary": "让 AI Agent 更稳定地操控浏览器执行复杂网页任务",
+              "featured": false,
+              "url": "https://github.com/browser-use/browser-use",
+              "iconBg": "#EFF6FF",
+              "iconColor": "#2563EB",
+              "iconText": "B"
+            },
+            {
+              "rank": 4,
+              "name": "sst/opencode",
+              "author": "sst · 榜单示例",
+              "stars": 26800,
+              "starsText": "26.8k",
+              "delta": 1950,
+              "deltaText": "本周 +1.9k",
+              "lang": "TypeScript",
+              "summary": "终端优先的开源 Coding Agent，支持多模型与桌面自动化面板",
+              "featured": false,
+              "url": "https://github.com/sst/opencode",
+              "iconBg": "#F3F4F6",
+              "iconColor": "#111827",
+              "iconText": "O"
+            },
+            {
+              "rank": 5,
+              "name": "cathrynlavery/diagram-design",
+              "author": "cathrynlavery · 榜单示例",
+              "stars": 4100,
+              "starsText": "4.1k",
+              "delta": 1420,
+              "deltaText": "本周 +1.4k",
+              "lang": "Skill / SVG",
+              "summary": "覆盖 52 种技术与业务图表的编辑级 Agent Skill",
+              "featured": false,
+              "url": "https://github.com/cathrynlavery/diagram-design",
+              "iconBg": "#FFF1F2",
+              "iconColor": "#E11D48",
+              "iconText": "D"
+            },
+            {
+              "rank": 6,
+              "name": "e2b-dev/e2b",
+              "author": "e2b-dev · 榜单示例",
+              "stars": 8900,
+              "starsText": "8.9k",
+              "delta": 980,
+              "deltaText": "本周 +980",
+              "lang": "TypeScript",
+              "summary": "面向 AI Agent 的轻量云端代码执行沙箱环境",
+              "featured": false,
+              "url": "https://github.com/e2b-dev/e2b",
+              "iconBg": "#FEFCE8",
+              "iconColor": "#CA8A04",
+              "iconText": "E"
+            },
+            {
+              "rank": 7,
+              "name": "modelcontextprotocol/inspector",
+              "author": "MCP · 榜单示例",
+              "stars": 5300,
+              "starsText": "5.3k",
+              "delta": 740,
+              "deltaText": "本周 +740",
+              "lang": "TypeScript",
+              "summary": "用于可视化调试与测试 MCP Server 的官方本地工具",
+              "featured": false,
+              "url": "https://github.com/modelcontextprotocol/inspector",
+              "iconBg": "#FAF5FF",
+              "iconColor": "#7C3AED",
+              "iconText": "M"
+            },
+            {
+              "rank": 8,
+              "name": "context7-mcp",
+              "author": "upstash · 榜单示例",
+              "stars": 19500,
+              "starsText": "19.5k",
+              "delta": 620,
+              "deltaText": "本周 +620",
+              "lang": "TypeScript",
+              "summary": "实时把最新版框架官方文档注入 Coding Agent 上下文，减少 API 幻觉",
+              "featured": false,
+              "url": "https://github.com/upstash/context7",
+              "iconBg": "#ECFEFF",
+              "iconColor": "#0891B2",
+              "iconText": "7"
+            }
+          ]
+        },
+        {
+          "id": "show-hn-tools",
+          "title": "Show HN 工具热榜",
+          "subtitle": "Hacker News 社区自发点赞最高的开发者新工具（含样式示例数据）",
+          "sourceUrl": "https://news.ycombinator.com/show",
+          "metricLabel": "HN 赞数",
+          "entries": [
+            {
+              "rank": 1,
+              "name": "Termbench – 本地一键压测各家 Coding Agent",
+              "author": "Show HN · 榜单示例",
+              "stars": 318,
+              "starsText": "▲ 318 赞",
+              "delta": 318,
+              "deltaText": "142 评论",
+              "lang": "CLI / Benchmark",
+              "summary": "用你自己的真实仓库任务横向对比不同模型和 Coding Agent 的完成率与耗时",
+              "featured": false,
+              "url": "https://news.ycombinator.com/show",
+              "iconBg": "#EEF2FF",
+              "iconColor": "#4F46E5",
+              "iconText": "T"
+            },
+            {
+              "rank": 2,
+              "itemId": "pippin-chat",
+              "name": "Pippin",
+              "author": "Show HN 真实收录",
+              "stars": 186,
+              "starsText": "▲ 186 赞",
+              "delta": 186,
+              "deltaText": "热度上升中",
+              "lang": "Remote Agent",
+              "summary": "从手机或任意设备向本地 Coding Agent 发指令的轻量消息入口",
+              "featured": true,
+              "url": "https://pippin.chat",
+              "iconBg": "#F0F9FF",
+              "iconColor": "#0284C7",
+              "iconText": "P"
+            },
+            {
+              "rank": 3,
+              "name": "DiffLens – 专给 AI 生成 PR 做的语义审查器",
+              "author": "Show HN · 榜单示例",
+              "stars": 124,
+              "starsText": "▲ 124 赞",
+              "delta": 124,
+              "deltaText": "61 评论",
+              "lang": "Code Review",
+              "summary": "按意图分组展示大段 AI 生成代码的变更，快速发现冗余依赖与越权改动",
+              "featured": false,
+              "url": "https://news.ycombinator.com/show",
+              "iconBg": "#FFF7ED",
+              "iconColor": "#C2410C",
+              "iconText": "L"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "glm-5.4",
+          "category": "model",
+          "title": "GLM-5.4",
+          "author": "Z.ai（智谱）",
+          "heat": "新模型发布",
+          "heatTone": "accent",
+          "tags": ["Loop Transformer", "通用编码", "图像理解"],
+          "oneLiner": "首个 Loop Transformer 架构通用编码模型，代码生成与图像理解同步升级。",
+          "whyTry": "国产旗舰在 Coding 场景的新变量，适合切到日常真实需求里，与当前主力编码模型做一轮对比实测。",
+          "url": "https://z.ai/blog/glm-5.4",
+          "actionLabel": "看发布 ↗",
+          "iconBg": "#EEF2FF",
+          "iconColor": "#4F46E5",
+          "iconText": "G"
+        },
+        {
+          "id": "obra-superpowers",
+          "category": "tool",
+          "title": "obra/superpowers",
+          "author": "obra · GitHub 本周 #1",
+          "heat": "★ 18.4k · 本周 +4.2k",
+          "heatTone": "hot",
+          "heatScore": 100,
+          "boardId": "github-trending-agent",
+          "boardRank": "飙升榜 #1",
+          "tags": ["Skills 框架", "开发方法论", "Coding Agent"],
+          "oneLiner": "把工程流程与可复用技能库打包给 Coding Agent 的完整框架。",
+          "whyTry": "直接把需求拆解、TDD、Code Review 固化成 Agent 技能流，想搭结构化技能体系时是目前社区口碑最高的参考实现。",
+          "url": "https://github.com/obra/superpowers",
+          "actionLabel": "GitHub ↗",
+          "iconBg": "#FFF3ED",
+          "iconColor": "#EA580C",
+          "iconText": "S"
+        },
+        {
+          "id": "hkuds-cli-anything",
+          "category": "tool",
+          "title": "HKUDS/CLI-Anything",
+          "author": "HKUDS · GitHub 本周 #2",
+          "heat": "★ 9.6k · 本周 +3.1k",
+          "heatTone": "hot",
+          "heatScore": 74,
+          "boardId": "github-trending-agent",
+          "boardRank": "飙升榜 #2",
+          "tags": ["CLI Hub", "Agent-Native", "工具生态"],
+          "oneLiner": "用统一 CLI 层把任意桌面/本地软件暴露给 Agent 直接调用。",
+          "whyTry": "用薄 CLI 替代常驻 MCP Server，减少上下文污染，是当前社区很火的 Agent 工具接入新思路。",
+          "url": "https://github.com/HKUDS/CLI-Anything",
+          "actionLabel": "GitHub ↗",
+          "iconBg": "#ECFDF5",
+          "iconColor": "#059669",
+          "iconText": "C"
+        },
+        {
+          "id": "pippin-chat",
+          "category": "tool",
+          "title": "Pippin",
+          "author": "Show HN 本周 #2",
+          "heat": "▲ HN 186 赞",
+          "heatTone": "warm",
+          "heatScore": 58,
+          "boardId": "show-hn-tools",
+          "boardRank": "Show HN #2",
+          "tags": ["远程操控", "移动端入口", "Agent 协同"],
+          "oneLiner": "从手机或任意设备向本地 Coding Agent 发指令的轻量消息入口。",
+          "whyTry": "把“人指挥桌面 Agent”变成类似发聊天消息的体验，适合离开工位时顺手看进度或追发任务。",
+          "url": "https://pippin.chat",
+          "actionLabel": "看项目 ↗",
+          "iconBg": "#F0F9FF",
+          "iconColor": "#0284C7",
+          "iconText": "P"
+        },
+        {
+          "id": "practice-context-budget",
+          "category": "practice",
+          "title": "长任务上下文治理：为什么拆分子 Agent 比塞满 200K 窗口更稳",
+          "author": "工程博客 · 样式示例",
+          "heat": "HN 410 赞 · 深度实战",
+          "heatTone": "neutral",
+          "tags": ["Context Engineering", "多 Agent", "经验总结"],
+          "oneLiner": "总结了大仓库重构时上下文退化的 4 个拐点，以及用“只读调研子代理 + 精简交接单”稳住质量的做法。",
+          "whyTry": "属于纯方法论沉淀（不绑定某个具体工具），可以直接迁移到你日常跑复杂重构或排障的 Prompt / AGENTS.md 规范里。",
+          "url": "https://news.ycombinator.com/",
+          "actionLabel": "读文章 ↗",
+          "iconBg": "#FAF5FF",
+          "iconColor": "#7C3AED",
+          "iconText": "文"
+        },
+        {
+          "id": "practice-eval-loop",
+          "category": "practice",
+          "title": "个人开发者如何用 15 分钟给自己的 Agent 建一套「防退化回归集」",
+          "author": "r/ClaudeAI 高赞帖 · 样式示例",
+          "heat": "Reddit 680 赞 · 实操指南",
+          "heatTone": "neutral",
+          "tags": ["Agent Eval", "Prompt 迭代", "实操指南"],
+          "oneLiner": "用过去踩过的 10 个真实坏案例做轻量黄金测试集，每次改 Skill 或换模型前一键跑通验证。",
+          "whyTry": "解决“改了一个规则结果把旧场景改坏”的痛点，尤其适合迭代团队内部提效 Skill 时直接套用。",
+          "url": "https://www.reddit.com/r/ClaudeAI/",
+          "actionLabel": "看原帖 ↗",
+          "iconBg": "#FEFCE8",
+          "iconColor": "#CA8A04",
+          "iconText": "帖"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24",
+      "label": "2026-11-24 · 往期示例",
+      "businessWatch": {
+        "status": "quiet",
+        "items": [],
+        "note": "往期示例：展示“切换期数 / 往期沉淀”的交互效果"
+      },
+      "leaderboards": [],
+      "items": [
+        {
+          "id": "demo-archive-1",
+          "category": "tool",
+          "title": "diagram-design",
+          "author": "cathrynlavery · 往期示例",
+          "heat": "★ 4.1k · 本周 +1.4k",
+          "heatTone": "hot",
+          "heatScore": 65,
+          "tags": ["Agent Skill", "架构图/流程图", "HTML/SVG"],
+          "oneLiner": "覆盖 52 种技术与业务图表类型的编辑级设计 Skill，支持 Draw.io/Mermaid 重绘。",
+          "whyTry": "直接装到 Coding Agent 里，一句话就能出高质量 HTML/SVG 架构图和流程图，告别手拉连线。",
+          "url": "https://github.com/cathrynlavery/diagram-design",
+          "actionLabel": "GitHub ↗",
+          "iconBg": "#FFF1F2",
+          "iconColor": "#E11D48",
+          "iconText": "D"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const CATEGORY_META = [
+      { key: "tool", title: "爆火工具 & 开源项目", sub: "可装可用的具体项目 / 仓库，按社区真实热度精选" },
+      { key: "model", title: "新模型发布", sub: "主流厂商重磅上新，可切过去实测对比" },
+      { key: "practice", title: "热门方法 & 工程实践", sub: "非单工具类：实战文章、工作流经验、社区深度讨论" }
+    ];
+
+    const STORAGE_KEY = "ai_radar_state_v1";
+
+    function loadUserState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { seen: {}, saved: {} };
+        const parsed = JSON.parse(raw);
+        return { seen: parsed.seen || {}, saved: parsed.saved || {} };
+      } catch {
+        return { seen: {}, saved: {} };
+      }
+    }
+
+    function saveUserState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let radarData = null;
+    let activeIssueId = null;
+    let activeCategory = "all";
+    let hideSeen = false;
+    let savedOnly = false;
+    let activeBoardId = null;
+    let userState = loadUserState();
+
+    async function init() {
+      const sourceBadge = document.getElementById("sourceBadge");
+      try {
+        if (window.location.protocol !== "file:") {
+          const response = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          radarData = await response.json();
+          sourceBadge.textContent = "数据源：实时 data.json";
+        } else {
+          throw new Error("local-file");
+        }
+      } catch {
+        const fallbackNode = document.getElementById("fallback-data");
+        radarData = JSON.parse(fallbackNode.textContent);
+        sourceBadge.textContent = window.location.protocol === "file:" ? "本地单文件预览" : "离线兜底数据";
+      }
+
+      activeIssueId = radarData.issues[0]?.id || null;
+      bindStaticControls();
+      renderIssueSelector();
+      render();
+    }
+
+    function bindStaticControls() {
+      const issueSelect = document.getElementById("issueSelect");
+      issueSelect.addEventListener("change", (event) => {
+        activeIssueId = event.target.value;
+        activeCategory = "all";
+        render();
+      });
+
+      const hideSeenBtn = document.getElementById("toggleHideSeen");
+      hideSeenBtn.addEventListener("click", () => {
+        hideSeen = !hideSeen;
+        hideSeenBtn.classList.toggle("active", hideSeen);
+        render();
+      });
+
+      const savedOnlyBtn = document.getElementById("toggleSavedOnly");
+      savedOnlyBtn.addEventListener("click", () => {
+        savedOnly = !savedOnly;
+        savedOnlyBtn.classList.toggle("active", savedOnly);
+        render();
+      });
+
+      document.getElementById("drawerClose").addEventListener("click", closeBoardDrawer);
+      document.getElementById("drawerOverlay").addEventListener("click", closeBoardDrawer);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeBoardDrawer();
+      });
+    }
+
+    function renderIssueSelector() {
+      const issueSelect = document.getElementById("issueSelect");
+      issueSelect.innerHTML = radarData.issues
+        .map((issue) => `<option value="${escapeHtml(issue.id)}">${escapeHtml(issue.label)}</option>`)
+        .join("");
+      issueSelect.value = activeIssueId;
+    }
+
+    function getCurrentIssue() {
+      return radarData.issues.find((issue) => issue.id === activeIssueId) || radarData.issues[0];
+    }
+
+    function filterItems(items) {
+      return items.filter((item) => {
+        if (activeCategory !== "all" && item.category !== activeCategory) return false;
+        if (hideSeen && userState.seen[item.id]) return false;
+        if (savedOnly && !userState.saved[item.id]) return false;
+        return true;
+      });
+    }
+
+    function renderTabs(issue) {
+      const tabsEl = document.getElementById("tabs");
+      const counts = { all: issue.items.length, tool: 0, model: 0, practice: 0 };
+      for (const item of issue.items) {
+        if (counts[item.category] !== undefined) counts[item.category] += 1;
+      }
+
+      const tabDefs = [
+        { key: "all", label: "全部", count: counts.all },
+        { key: "tool", label: "爆火工具", count: counts.tool },
+        { key: "model", label: "新模型", count: counts.model },
+        { key: "practice", label: "实践&范式", count: counts.practice }
+      ].filter((tab) => tab.key === "all" || tab.count > 0);
+
+      tabsEl.innerHTML = tabDefs
+        .map((tab) => `<button type="button" class="tab-btn ${activeCategory === tab.key ? "active" : ""}" data-category="${tab.key}"><span>${escapeHtml(tab.label)}</span><span class="tab-count">${tab.count}</span></button>`)
+        .join("");
+
+      tabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          render();
+        });
+      });
+    }
+
+    function renderItemRow(item, index) {
+      const isSeen = Boolean(userState.seen[item.id]);
+      const isSaved = Boolean(userState.saved[item.id]);
+      const heatClass = "heat-" + (item.heatTone || "neutral");
+      const tagsHtml = (item.tags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+      const heatScore = typeof item.heatScore === "number" ? Math.max(0, Math.min(100, item.heatScore)) : null;
+      const heatMeterHtml = heatScore !== null
+        ? `<div class="heat-meter">
+             <span>热度对比</span>
+             <span class="heat-meter-track"><span class="heat-meter-fill" style="width:${heatScore}%"></span></span>
+             <span>${heatScore}/100</span>
+           </div>`
+        : "";
+      const rankChipHtml = item.boardRank && item.boardId
+        ? `<button type="button" class="rank-chip" data-action="board" data-board="${escapeHtml(item.boardId)}">${escapeHtml(item.boardRank)}</button>`
+        : "";
+
+      return `
+        <article class="item-row ${isSeen ? "is-seen" : ""}" data-id="${escapeHtml(item.id)}">
+          <div class="item-rank">${index + 1}</div>
+          <div class="item-icon" style="background:${escapeHtml(item.iconBg || "#f3f4f6")};color:${escapeHtml(item.iconColor || "#111827")};">
+            ${escapeHtml(item.iconText || item.title.slice(0, 1).toUpperCase())}
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <a class="item-name" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+              <span class="heat-pill ${heatClass}">${escapeHtml(item.heat)}</span>
+              ${rankChipHtml}
+            </div>
+            <div class="item-meta">
+              <span>${escapeHtml(item.author)}</span>
+              ${tagsHtml}
+            </div>
+            <p class="item-oneliner">${escapeHtml(item.oneLiner)}</p>
+            ${heatMeterHtml}
+            <div class="item-why"><strong>值得试</strong>${escapeHtml(item.whyTry)}</div>
+          </div>
+          <div class="item-actions">
+            <a class="open-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-action="open" data-id="${escapeHtml(item.id)}">${escapeHtml(item.actionLabel || "去看看 ↗")}</a>
+            <div class="mini-actions">
+              <button type="button" class="icon-btn ${isSaved ? "is-active" : ""}" data-action="save" data-id="${escapeHtml(item.id)}" title="收藏">${isSaved ? "★ 已藏" : "☆ 收藏"}</button>
+              <button type="button" class="icon-btn is-seen-btn ${isSeen ? "is-active" : ""}" data-action="seen" data-id="${escapeHtml(item.id)}" title="标记已看">${isSeen ? "✓ 已看" : "已看"}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSections(issue) {
+      const sectionsEl = document.getElementById("sections");
+      const visibleItems = filterItems(issue.items);
+      const hasBoards = Array.isArray(issue.leaderboards) && issue.leaderboards.length > 0;
+
+      if (visibleItems.length === 0 && !(activeCategory === "all" && hasBoards)) {
+        sectionsEl.innerHTML = `<div class="empty-state">当前筛选条件下没有条目，试着取消「隐藏已看」或「只看收藏」。</div>`;
+      } else {
+        const groups = CATEGORY_META
+          .map((meta) => ({ ...meta, items: visibleItems.filter((item) => item.category === meta.key) }))
+          .filter((group) => {
+            if (group.key === "tool" && hasBoards) return group.items.length > 0 || activeCategory === "all" || activeCategory === "tool";
+            return group.items.length > 0;
+          });
+
+        sectionsEl.innerHTML = groups
+          .map((group) => {
+            const boardBtnHtml = group.key === "tool" && hasBoards
+              ? `<button type="button" class="board-btn" data-action="board" data-board="">完整榜单 →</button>`
+              : "";
+            const listHtml = group.items.length > 0
+              ? `<div class="item-list">${group.items.map((item, idx) => renderItemRow(item, idx)).join("")}</div>`
+              : "";
+
+            return `
+              <section class="section-card">
+                <div class="section-head">
+                  <div class="section-title-group">
+                    <h2 class="section-title">${escapeHtml(group.title)}</h2>
+                    <span class="section-sub">${escapeHtml(group.sub)}</span>
+                  </div>
+                  ${boardBtnHtml}
+                </div>
+                ${listHtml}
+              </section>
+            `;
+          })
+          .join("");
+      }
+
+      sectionsEl.querySelectorAll("[data-action='save']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (userState.saved[id]) delete userState.saved[id];
+          else userState.saved[id] = true;
+          saveUserState(userState);
+          render();
+        });
+      });
+
+      sectionsEl.querySelectorAll("[data-action='seen']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (userState.seen[id]) delete userState.seen[id];
+          else userState.seen[id] = true;
+          saveUserState(userState);
+          render();
+        });
+      });
+
+      sectionsEl.querySelectorAll("[data-action='board']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openBoardDrawer(btn.dataset.board || null);
+        });
+      });
+    }
+
+    function renderBusinessWatch(issue) {
+      const bar = document.getElementById("businessBar");
+      const watch = issue.businessWatch || { status: "quiet", note: "本期无重大业务动态" };
+      bar.innerHTML = `
+        <div>
+          <strong>业务重大动态</strong>
+          <span>${escapeHtml(watch.note)}</span>
+        </div>
+        <span class="business-status">${watch.status === "alert" ? "有重要变化" : "静默 · 无大事"}</span>
+      `;
+    }
+
+    function openBoardDrawer(preferBoardId) {
+      const issue = getCurrentIssue();
+      const boards = issue.leaderboards || [];
+      if (boards.length === 0) return;
+
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("boardDrawer");
+      overlay.classList.add("open");
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+
+      activeBoardId = (preferBoardId && boards.some((b) => b.id === preferBoardId)) ? preferBoardId : boards[0].id;
+      renderBoardTabs(boards);
+      renderBoardBody();
+    }
+
+    function closeBoardDrawer() {
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("boardDrawer");
+      overlay.classList.remove("open");
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function renderBoardTabs(boards) {
+      const tabsEl = document.getElementById("boardTabs");
+      tabsEl.innerHTML = boards
+        .map((board) => `<button type="button" class="board-tab ${board.id === activeBoardId ? "active" : ""}" data-board="${escapeHtml(board.id)}">${escapeHtml(board.title)}</button>`)
+        .join("");
+
+      tabsEl.querySelectorAll(".board-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBoardId = btn.dataset.board;
+          renderBoardTabs(boards);
+          renderBoardBody();
+        });
+      });
+    }
+
+    function renderBoardBody() {
+      const issue = getCurrentIssue();
+      const board = (issue.leaderboards || []).find((b) => b.id === activeBoardId) || (issue.leaderboards || [])[0];
+      if (!board) return;
+
+      document.getElementById("drawerSub").textContent = board.subtitle || "";
+      const maxMetric = Math.max(...board.entries.map((entry) => Number(entry.delta ?? entry.stars) || 0), 1);
+
+      const entriesHtml = board.entries
+        .map((entry) => {
+          const metricValue = Number(entry.delta ?? entry.stars) || 0;
+          const ratio = Math.max(8, Math.round((metricValue / maxMetric) * 100));
+          const featuredBadge = entry.featured ? `<span class="featured-chip">本页精选</span>` : "";
+          return `
+            <div class="board-entry ${entry.featured ? "is-featured" : ""}">
+              <div class="board-rank">${entry.rank}</div>
+              <div class="board-icon" style="background:${escapeHtml(entry.iconBg || "#f3f4f6")};color:${escapeHtml(entry.iconColor || "#111827")};">
+                ${escapeHtml(entry.iconText || entry.name.slice(0, 1).toUpperCase())}
+              </div>
+              <div class="board-main">
+                <div class="board-name-row">
+                  <span class="board-name">${escapeHtml(entry.name)}</span>
+                  ${featuredBadge}
+                </div>
+                <div class="board-meta">
+                  <span>${escapeHtml(entry.author)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(entry.lang)}</span>
+                </div>
+                <div class="board-summary">${escapeHtml(entry.summary)}</div>
+              </div>
+              <div class="board-side">
+                <div class="board-stars">${escapeHtml(entry.starsText)}</div>
+                <div class="board-delta">${escapeHtml(entry.deltaText)}</div>
+                <div class="board-compare-track"><span class="board-compare-fill" style="width:${ratio}%"></span></div>
+                <a class="board-link" href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">打开 ↗</a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("boardBody").innerHTML = `
+        <div class="board-card">${entriesHtml}</div>
+        <div class="board-source">
+          排序指标：${escapeHtml(board.metricLabel || "热度")} · 数据为抓取样例
+          ${board.sourceUrl ? ` · <a href="${escapeHtml(board.sourceUrl)}" target="_blank" rel="noopener noreferrer">查看原始榜单 ↗</a>` : ""}
+        </div>
+      `;
+    }
+
+    function render() {
+      const issue = getCurrentIssue();
+      if (!issue) return;
+      renderTabs(issue);
+      renderSections(issue);
+      renderBusinessWatch(issue);
+      document.getElementById("filteredNote").textContent = radarData.filteredNote || "";
+      document.getElementById("updatedAt").textContent = "更新于 " + (radarData.updatedAt || "");
+    }
+
+    init();
+  </script>
+</body>
+</html>
