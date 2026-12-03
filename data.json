@@ -1,7 +1,80 @@
 {
-  "updatedAt": "2026-12-02 10:42",
+  "updatedAt": "2026-12-03 10:00",
   "filteredNote": "已自动屏蔽：模型安全争论 · 政策/股价新闻 · 行业宏观报告 · 已有工具小版本补丁 · 跨分区重复项目",
   "issues": [
+    {
+      "id": "2026-12-03",
+      "label": "2026-12-03 · 本期",
+      "mode": "daily",
+      "businessWatch": {
+        "status": "quiet",
+        "note": "本期无重大业务或竞品变动",
+        "items": []
+      },
+      "leaderboards": [],
+      "items": [
+        {
+          "id": "google-gemini-4-flagship",
+          "category": "model",
+          "title": "Google 发布 Gemini 4 旗舰模型（多次跳票后正式上线）",
+          "author": "Google DeepMind",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOLUs2Q2JnR3E0NUQxRmVnSGxNUXh1UnNVTExaQ085Y1dxNml3Q2JBN0ZocDNQZkRYZkFJc09hTzAxYWVSQ3FEWTRDdE5Md0xkaE5aeDYtTWJ2enNWVWtoRXEtNGsxbFlPSnlJWDQzcUE4dUlKRDJfdlJpYTJ1eXFOWGpxSkZINm1hNUtQUTBYZGl2OVFROE93?oc=5",
+          "boardId": "",
+          "heat": "官方发布 · 多家媒体确认",
+          "heatTone": "accent",
+          "tags": [
+            "旗舰模型",
+            "Google"
+          ],
+          "oneLiner": "Google 正式发布 Gemini 4 旗舰模型，跳票数月后落地",
+          "whyTry": "主流旗舰换代，今天就能在 Gemini 端切换实测推理与编程，值得与现有主力模型对比一轮",
+          "actionLabel": "查看报道 ↗",
+          "iconBg": "#ECFDF5",
+          "iconColor": "#059669",
+          "iconText": "G"
+        },
+        {
+          "id": "google-gemini-4-live",
+          "category": "model",
+          "title": "Gemini 4 Live 与 Live Translate 同步上线",
+          "author": "Google",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMVVPa3JYRFFia0hBcG1qUFBTS010eUZwTWkzU2llNFBHVGptdGxGZzdqWGc3MGpNU1ItUmxqNXJNSGFNLXU4azhwZW91V3lqMk5ZQWVsUjFadDgyTWNIRk5sd0lhU3RlbkRQbENGRWFWaEVmQ2RJYVBLbTlzZVRmY2xoakZLY3N0ZTZ2SXRDQUlRQ1IzOVNBcWVKTlY4OFhQWGRWLWp6LVFCcUdncTQw?oc=5",
+          "boardId": "",
+          "heat": "官方发布",
+          "heatTone": "accent",
+          "tags": [
+            "多模态",
+            "实时语音"
+          ],
+          "oneLiner": "实时语音/视觉交互版 Gemini 4，附实时翻译能力",
+          "whyTry": "语音更快、摄像头可主动响应，适合实测实时多模态助手与跨语言沟通场景",
+          "actionLabel": "查看报道 ↗",
+          "iconBg": "#FAF5FF",
+          "iconColor": "#7C3AED",
+          "iconText": "G"
+        },
+        {
+          "id": "allenai-molmoweb2",
+          "category": "model",
+          "title": "MolmoWeb 2：AllenAI 开源视觉 Web Agent（RL 训练）",
+          "author": "Allen Institute for AI",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "boardId": "",
+          "heat": "官方发布 · 开源",
+          "heatTone": "accent",
+          "tags": [
+            "开源模型",
+            "Web Agent"
+          ],
+          "oneLiner": "AI2 开源强化学习训练的视觉网页操作 Agent 模型",
+          "whyTry": "开源权重可直接下载部署，做浏览器自动化 Agent 对标的首选试验品",
+          "actionLabel": "Hugging Face ↗",
+          "iconBg": "#EEF2FF",
+          "iconColor": "#4F46E5",
+          "iconText": "M"
+        }
+      ]
+    },
     {
       "id": "2026-12-02",
       "label": "2026-12-02 · 试跑第 1 期",
