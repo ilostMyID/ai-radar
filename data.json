@@ -1,7 +1,60 @@
 {
-  "updatedAt": "2026-12-03 10:00",
+  "updatedAt": "2026-12-04 10:01",
   "filteredNote": "已自动屏蔽：模型安全争论 · 政策/股价新闻 · 行业宏观报告 · 已有工具小版本补丁 · 跨分区重复项目",
   "issues": [
+    {
+      "id": "2026-12-04",
+      "label": "2026-12-04 · 本期",
+      "mode": "daily",
+      "businessWatch": {
+        "status": "quiet",
+        "note": "本期无重大业务或竞品变动",
+        "items": []
+      },
+      "leaderboards": [],
+      "items": [
+        {
+          "id": "gemini-4-live-release",
+          "category": "model",
+          "title": "Google 发布 Gemini 4 Live 与 Live Translate",
+          "author": "Google DeepMind",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbEZGOGwtMkZ0eUhUcjhDdk1hMnBkekxJX0ZmZ2NXa3VKTnFaQUtkcVlfaU1zV3dRSkZYTmg0MWRUa0pNS20yUVNqUGJ2X0ZwNVhYdjZMNnV0a0JjMXFTejN4Zkl0b0tjS0xDbzBFZjhOblowQzdseExIaERMc3dacC1lZk1QeXRYVDA2TVdDV2UwelRXbjhrYQ?oc=5",
+          "boardId": "",
+          "heat": "官方发布",
+          "heatTone": "accent",
+          "tags": [
+            "多模态",
+            "实时语音"
+          ],
+          "oneLiner": "实时语音模型大升级：响应降至0.39秒，新增实时翻译",
+          "whyTry": "语音响应快3倍、支持边说边译，Gemini API 还新增对话中途指令能力，适合实时口译与语音 Agent 场景实测",
+          "actionLabel": "了解详情 ↗",
+          "iconBg": "#EFF6FF",
+          "iconColor": "#2563EB",
+          "iconText": "G"
+        },
+        {
+          "id": "molmo-3-release",
+          "category": "model",
+          "title": "Molmo 3：开放 VLM 带来 3D 理解与空间定位",
+          "author": "AllenAI",
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "boardId": "",
+          "heat": "官方发布",
+          "heatTone": "accent",
+          "tags": [
+            "开源模型",
+            "视觉语言"
+          ],
+          "oneLiner": "Ai2 开源视觉语言模型新版，支持 3D 理解与空间定位",
+          "whyTry": "权重开放可本地部署，新增 3D grounding 能力，适合机器人、AR 与图像空间推理的实测对比",
+          "actionLabel": "Hugging Face ↗",
+          "iconBg": "#FEFCE8",
+          "iconColor": "#CA8A04",
+          "iconText": "M"
+        }
+      ]
+    },
     {
       "id": "2026-12-03",
       "label": "2026-12-03 · 本期",
