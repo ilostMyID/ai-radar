@@ -1,7 +1,41 @@
 {
-  "updatedAt": "2026-12-04 16:02",
+  "updatedAt": "2026-12-09 10:11",
   "filteredNote": "已自动屏蔽：模型安全争论 · 政策/股价新闻 · 行业宏观报告 · 已有工具小版本补丁 · 跨分区重复项目",
   "issues": [
+    {
+      "id": "2026-12-09",
+      "label": "2026-12-09 · 日报",
+      "mode": "daily",
+      "businessWatch": {
+        "status": "quiet",
+        "note": "本期无重大业务或竞品变动",
+        "items": []
+      },
+      "leaderboards": [],
+      "items": [
+        {
+          "id": "google-nano-banana-3",
+          "category": "model",
+          "title": "Google Nano Banana 3",
+          "author": "Google",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSzBUWnZQV0JzZW8xT3l0MTVaNW9jU2pRU09oZWxVLTBoLTJobEVTZW5jXzRabHQwWmZ5WUJHWUFoU2NfcEY2QjZkb1VWZ0tvRk5IcHhacUdJS2tBbmJHMkg5S0RqOE5heGxTXy04a3RDRmJRT0Rlb2VocGVGWnVKX0l0S1lmR1JHOHhj?oc=5",
+          "boardId": "",
+          "heat": "官方发布 · 多源确认",
+          "heatTone": "accent",
+          "tags": [
+            "图像生成",
+            "多模态",
+            "Google"
+          ],
+          "oneLiner": "Google 新一代图像模型，支持图层与透明度精细编辑",
+          "whyTry": "已上线 Gemini 图像体验，支持分层定向修改和企业级精确控制，做设计素材或修图可直接实测对比前代",
+          "actionLabel": "官方公告 ↗",
+          "iconBg": "#FFF1F2",
+          "iconColor": "#E11D48",
+          "iconText": "G"
+        }
+      ]
+    },
     {
       "id": "2026-12-04",
       "label": "2026-12-04 · 本期",
