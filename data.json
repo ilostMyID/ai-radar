@@ -1,7 +1,62 @@
 {
-  "updatedAt": "2026-12-14 10:11",
+  "updatedAt": "2026-12-16 10:12",
   "filteredNote": "已自动屏蔽：模型安全争论 · 政策/股价新闻 · 行业宏观报告 · 已有工具小版本补丁 · 跨分区重复项目",
   "issues": [
+    {
+      "id": "2026-12-16",
+      "label": "2026-12-16 · 本期",
+      "mode": "daily",
+      "businessWatch": {
+        "status": "quiet",
+        "note": "本期无重大业务或竞品变动",
+        "items": []
+      },
+      "leaderboards": [],
+      "items": [
+        {
+          "id": "lyria-4",
+          "category": "model",
+          "title": "Google 发布 Lyria 4 音乐生成模型",
+          "author": "Google DeepMind",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "boardId": "",
+          "heat": "官方发布 · 新模型",
+          "heatTone": "accent",
+          "tags": [
+            "音乐生成",
+            "Google DeepMind",
+            "可试用"
+          ],
+          "oneLiner": "新一代音乐模型，支持分段改写与音轨替换",
+          "whyTry": "可拿自己的录音续写整首，只改一段或换件乐器不用重生成",
+          "actionLabel": "官网 ↗",
+          "iconBg": "#FEFCE8",
+          "iconColor": "#CA8A04",
+          "iconText": "G"
+        },
+        {
+          "id": "gemini-decision-2",
+          "category": "model",
+          "title": "Google 发布 Gemini Decision 2 决策模型",
+          "author": "Google DeepMind",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "boardId": "",
+          "heat": "官方发布 · 新模型",
+          "heatTone": "accent",
+          "tags": [
+            "多模态",
+            "Gemini API",
+            "可试用"
+          ],
+          "oneLiner": "一次前向直接吐出概率分数，支持多模态与长上下文",
+          "whyTry": "做路由、打分、合规校验、RAG 重排，AI Studio 现在就能试",
+          "actionLabel": "官网 ↗",
+          "iconBg": "#EEF2FF",
+          "iconColor": "#4F46E5",
+          "iconText": "G"
+        }
+      ]
+    },
     {
       "id": "2026-12-14",
       "label": "2026-12-14 · 本期",
